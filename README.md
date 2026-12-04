@@ -38,3 +38,9 @@ and Android's Storage Access Framework.
 - `PerfumeSearchBar` - search field with search icon, clear button, and Search keyboard action
 - `HomeScreen` - search bar on top, "no results" state
 - `PerfumeSearchTest` - unit tests for the filter
+
+## Screenshots
+
+| Light mode | Dark mode |
+| --- | --- |
+| ![Home screen in light mode](docs/screenshots/home-light.png) | ![Home screen in dark mode](docs/screenshots/home-dark.png) |
