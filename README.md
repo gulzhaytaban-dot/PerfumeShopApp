@@ -6,10 +6,10 @@ A shopping app for one category: perfume. Users can browse perfumes, view detail
 - Ahemeili Nuerjuma
 - Aisha Zholdybayeva
 - Talshyn Altynbekkyzy
-- Lashyn
+- Lashyn 
 
 ## Main Features
-- Perfume list with search
+- Home screen search: search bar at the top filters perfumes by name while typing
 - Perfume detail screen (navigation with perfumeId)
 - Favorites / cart screen
 - MVVM architecture with ViewModel + StateFlow
@@ -26,3 +26,10 @@ Kotlin, Jetpack Compose, MVVM, Navigation Compose,  Retrofit, Gson
 - `CartDao` — insert, getAll (Flow), getById, updateQuantity, delete, clear
 - `AppDatabase` — Room database `perfume_shop.db`
 - `CartRepository` — maps entities to `CartItem` and exposes `items: Flow`
+
+## Search (Home)
+- `PerfumeSearch.kt` - `filterByName` extension (case-insensitive, trims spaces)
+- `PerfumeViewModel` - `searchQuery`, `filteredPerfumes`, `onSearchQueryChange`, `onClearSearch`
+- `PerfumeSearchBar` - search field with search icon, clear button, and Search keyboard action
+- `HomeScreen` - search bar on top, "no results" state
+- `PerfumeSearchTest` - unit tests for the filter

@@ -10,6 +10,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import com.example.perfumeshop.util.filterByName
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 
 class PerfumeViewModel(
     private val repository: PerfumeRepository = PerfumeRepository()
@@ -17,6 +21,22 @@ class PerfumeViewModel(
 
     private val _uiState = MutableStateFlow<PerfumeUiState>(PerfumeUiState.Loading)
     val uiState: StateFlow<PerfumeUiState> = _uiState.asStateFlow()
+
+    private val _searchQuery = MutableStateFlow("")
+    val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
+
+    val filteredPerfumes: StateFlow<List<Perfume>> =
+        combine(_uiState, _searchQuery) { state, query ->
+            if (state is PerfumeUiState.Success) {
+                state.perfumes.filterByName(query)
+            } else {
+                emptyList()
+            }
+        }.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList()
+        )
 
     init {
         loadPerfumes()
@@ -52,5 +72,13 @@ class PerfumeViewModel(
         } else {
             null
         }
+    }
+
+    fun onSearchQueryChange(newQuery: String) {
+        _searchQuery.value = newQuery
+    }
+
+    fun onClearSearch() {
+        _searchQuery.value = ""
     }
 }

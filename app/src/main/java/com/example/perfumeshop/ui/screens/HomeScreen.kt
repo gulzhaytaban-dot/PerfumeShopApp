@@ -28,9 +28,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.perfumeshop.data.Perfume
 import com.example.perfumeshop.ui.components.PerfumeCard
+import com.example.perfumeshop.ui.components.PerfumeSearchBar
 import com.example.perfumeshop.ui.state.PerfumeUiState
 import com.example.perfumeshop.ui.theme.PerfumeShopTheme
 import com.example.perfumeshop.viewmodel.PerfumeViewModel
+import androidx.compose.ui.res.stringResource
+import com.example.perfumeshop.R
 
 @Composable
 fun HomeScreen(
@@ -39,6 +42,8 @@ fun HomeScreen(
     viewModel: PerfumeViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val query by viewModel.searchQuery.collectAsState()
+    val filtered by viewModel.filteredPerfumes.collectAsState()
 
     when (val state = uiState) {
         is PerfumeUiState.Loading -> LoadingContent(modifier)
@@ -49,7 +54,10 @@ fun HomeScreen(
         )
         is PerfumeUiState.Empty -> EmptyContent(modifier)
         is PerfumeUiState.Success -> HomeContent(
-            perfumes = state.perfumes,
+            perfumes = filtered,
+            query = query,
+            onQueryChange = viewModel::onSearchQueryChange,
+            onClearSearch = viewModel::onClearSearch,
             onPerfumeClick = onPerfumeClick,
             modifier = modifier
         )
@@ -105,31 +113,59 @@ fun EmptyContent(modifier: Modifier = Modifier) {
 }
 
 @Composable
+fun SearchEmptyContent(query: String, modifier: Modifier = Modifier) {
+    Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Text(
+            text = stringResource(R.string.search_no_results, query.trim()),
+            style = MaterialTheme.typography.bodyLarge,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(24.dp)
+        )
+    }
+}
+
+@Composable
 fun HomeContent(
     perfumes: List<Perfume>,
+    query: String,
+    onQueryChange: (String) -> Unit,
+    onClearSearch: () -> Unit,
     onPerfumeClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(2),
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(12.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            Text(
-                text = "Perfume Shop",
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold
-            )
-        }
+    Column(modifier = modifier.fillMaxSize()) {
+        PerfumeSearchBar(
+            query = query,
+            onQueryChange = onQueryChange,
+            onClear = onClearSearch,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+        )
 
-        items(perfumes, key = { it.id }) { perfume ->
-            PerfumeCard(
-                perfume = perfume,
-                onClick = { onPerfumeClick(perfume.id) }
-            )
+        if (perfumes.isEmpty()) {
+            SearchEmptyContent(query = query)
+        } else {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(2),
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    Text(
+                        text = "Perfume Shop",
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                items(perfumes, key = { it.id }) { perfume ->
+                    PerfumeCard(
+                        perfume = perfume,
+                        onClick = { onPerfumeClick(perfume.id) }
+                    )
+                }
+            }
         }
     }
 }
