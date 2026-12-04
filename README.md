@@ -6,7 +6,7 @@ A shopping app for one category: perfume. Users can browse perfumes, view detail
 - Ahemeili Nuerjuma
 - Aisha Zholdybayeva
 - Talshyn Altynbekkyzy
-- Lashyn
+- Lashyn 
 
 ## Main Features
 - Home screen search: search bar at the top filters perfumes by name while typing
