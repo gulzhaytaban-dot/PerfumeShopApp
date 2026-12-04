@@ -19,7 +19,7 @@ class CartCsvExporterTest {
 
         val csv = CartCsvExporter.toCsv(items)
 
-        assertEquals("Name,Quantity,Price,Total\nTomiris,2,18900.0,37800.0\n", csv)
+        assertEquals("Name,Quantity,Price,Total\nTomiris,2,18900,37800\n", csv)
     }
 
     @Test

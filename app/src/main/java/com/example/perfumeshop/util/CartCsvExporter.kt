@@ -1,5 +1,6 @@
 package com.example.perfumeshop.util
 
+import kotlin.math.roundToLong
 import android.content.Context
 import android.net.Uri
 import com.example.perfumeshop.data.CartItem
@@ -11,8 +12,8 @@ object CartCsvExporter {
         for (item in items) {
             builder.append(item.perfume.name).append(",")
                 .append(item.quantity).append(",")
-                .append(item.perfume.price).append(",")
-                .append(item.totalPrice).append("\n")
+                .append(item.perfume.price.roundToLong()).append(",")
+                .append(item.totalPrice.roundToLong()).append("\n")
         }
         return builder.toString()
     }
