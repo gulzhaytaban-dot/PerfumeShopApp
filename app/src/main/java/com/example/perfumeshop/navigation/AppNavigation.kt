@@ -7,16 +7,21 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
@@ -42,6 +47,7 @@ object Routes {
     fun detail(id: Int) = "detail/$id"
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppNavigation(
     darkMode: Boolean,
@@ -65,6 +71,21 @@ fun AppNavigation(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
+        topBar = {
+            TopAppBar(
+                title = { Text("Perfume Shop") },
+                actions = {
+                    Text("Dark mode")
+                    Switch(
+                        checked = darkMode,
+                        onCheckedChange = onDarkModeChange,
+                        modifier = Modifier.semantics {
+                            contentDescription = "Dark mode"
+                        }
+                    )
+                }
+            )
+        },
         bottomBar = {
             NavigationBar {
                 NavigationBarItem(
@@ -124,11 +145,7 @@ fun AppNavigation(
             }
 
             composable(Routes.CART) {
-                CartScreen(
-                    darkMode = darkMode,
-                    onDarkModeChange = onDarkModeChange,
-                    cartViewModel = cartVm
-                )
+                CartScreen(cartViewModel = cartVm)
             }
 
             composable(
