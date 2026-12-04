@@ -22,7 +22,9 @@ A shopping app for one category: perfume. Users can browse perfumes, view detail
 - Show product volume on the detail screen when the value is greater than 0 ml.
 
 ## Tech
-Kotlin, Jetpack Compose, MVVM, Navigation Compose,  Retrofit, Gson
+Kotlin, Jetpack Compose, Material 3, MVVM with ViewModel and StateFlow,
+Navigation Compose, Retrofit, Gson, Coil, Room, Preferences DataStore,
+and Android's Storage Access Framework.
 
 ## Local storage (Room)
 - `CartEntity` — cart row (perfume data + quantity)
