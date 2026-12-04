@@ -161,7 +161,9 @@ fun AppNavigation(
                 HomeScreen(
                     onPerfumeClick = { id ->
                         navController.navigate(Routes.detail(id))
-                    }
+                    },
+                    favoriteIds = favoriteIds,
+                    onToggleFavorite = favoritesVm::toggleFavorite
                 )
             }
 
@@ -209,6 +211,8 @@ fun AppNavigation(
                     perfumeId = perfumeId,
                     viewModel = perfumeVm,
                     onBack = { navController.popBackStack() },
+                    isFavorite = perfumeId in favoriteIds,
+                    onToggleFavorite = { favoritesVm.toggleFavorite(perfumeId) },
                     onAddToCart = {
                         val state = perfumeVm.uiState.value
                         (state as? PerfumeUiState.Success)
