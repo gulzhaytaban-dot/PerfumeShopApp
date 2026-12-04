@@ -1,5 +1,11 @@
 package com.example.perfumeshop.ui.screens
 
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.Button
+import androidx.compose.ui.platform.LocalContext
+import com.example.perfumeshop.util.CartCsvExporter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,6 +44,15 @@ fun CartScreen(
     cartViewModel: CartViewModel
 ) {
     val uiState by cartViewModel.uiState.collectAsState()
+    val context = LocalContext.current
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri != null) {
+            CartCsvExporter.writeToUri(context, uri, CartCsvExporter.toCsv(uiState.items))
+            Toast.makeText(context, "Cart exported", Toast.LENGTH_SHORT).show()
+        }
+    }
 
     CartContent(
         darkMode = darkMode,
@@ -47,6 +62,7 @@ fun CartScreen(
         onDecrease = cartViewModel::decreaseQuantity,
         onRemove = cartViewModel::removeFromCart,
         onClear = cartViewModel::clearCart,
+        onExport = { exportLauncher.launch("cart.csv") },
         modifier = modifier
     )
 }
@@ -60,6 +76,7 @@ fun CartContent(
     onDecrease: (Int) -> Unit,
     onRemove: (Int) -> Unit,
     onClear: () -> Unit,
+    onExport: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier.fillMaxSize()) {
@@ -115,6 +132,15 @@ fun CartContent(
                 }
             }
 
+            Button(
+                onClick = onExport,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp)
+            ) {
+                Text("Export to CSV")
+            }
+
             CartSummary(
                 totalPrice = uiState.totalPrice,
                 totalCount = uiState.totalCount,
@@ -140,7 +166,8 @@ fun CartContentPreview() {
             onIncrease = {},
             onDecrease = {},
             onRemove = {},
-            onClear = {}
+            onClear = {},
+            onExport = {}
         )
     }
 }
@@ -156,7 +183,8 @@ fun CartContentEmptyPreview() {
             onIncrease = {},
             onDecrease = {},
             onRemove = {},
-            onClear = {}
+            onClear = {},
+            onExport = {}
         )
     }
 }
