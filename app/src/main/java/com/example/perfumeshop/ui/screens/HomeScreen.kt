@@ -38,6 +38,8 @@ import com.example.perfumeshop.R
 @Composable
 fun HomeScreen(
     onPerfumeClick: (Int) -> Unit,
+    favoriteIds: Set<Int> = emptySet(),
+    onToggleFavorite: ((Int) -> Unit)? = null,
     modifier: Modifier = Modifier,
     viewModel: PerfumeViewModel = viewModel()
 ) {
@@ -59,6 +61,8 @@ fun HomeScreen(
             onQueryChange = viewModel::onSearchQueryChange,
             onClearSearch = viewModel::onClearSearch,
             onPerfumeClick = onPerfumeClick,
+            favoriteIds = favoriteIds,
+            onToggleFavorite = onToggleFavorite,
             modifier = modifier
         )
     }
@@ -131,7 +135,9 @@ fun HomeContent(
     onQueryChange: (String) -> Unit,
     onClearSearch: () -> Unit,
     onPerfumeClick: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    favoriteIds: Set<Int> = emptySet(),
+    onToggleFavorite: ((Int) -> Unit)? = null
 ) {
     Column(modifier = modifier.fillMaxSize()) {
         PerfumeSearchBar(
@@ -162,7 +168,11 @@ fun HomeContent(
                 items(perfumes, key = { it.id }) { perfume ->
                     PerfumeCard(
                         perfume = perfume,
-                        onClick = { onPerfumeClick(perfume.id) }
+                        onClick = { onPerfumeClick(perfume.id) },
+                        isFavorite = perfume.id in favoriteIds,
+                        onFavoriteClick = onToggleFavorite?.let { toggle ->
+                            { toggle(perfume.id) }
+                        }
                     )
                 }
             }
