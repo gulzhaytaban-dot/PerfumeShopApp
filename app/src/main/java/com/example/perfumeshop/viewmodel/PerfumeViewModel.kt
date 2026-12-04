@@ -18,6 +18,8 @@ class PerfumeViewModel(
     private val _uiState = MutableStateFlow<PerfumeUiState>(PerfumeUiState.Loading)
     val uiState: StateFlow<PerfumeUiState> = _uiState.asStateFlow()
 
+    private val _searchQuery = MutableStateFlow("")
+    val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
     init {
         loadPerfumes()
     }
