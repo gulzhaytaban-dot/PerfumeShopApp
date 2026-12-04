@@ -20,7 +20,6 @@ A shopping app for one category: perfume. Users can browse perfumes, view detail
 - Export cart items to a CSV file using Android's file picker.
 - Switch between light and dark mode from the top app bar. The app remembers the selected theme after restart.
 - Show product volume on the detail screen when the value is greater than 0 ml.
-
 ## Tech
 Kotlin, Jetpack Compose, Material 3, MVVM with ViewModel and StateFlow,
 Navigation Compose, Retrofit, Gson, Coil, Room, Preferences DataStore,
@@ -53,3 +52,9 @@ and Android's Storage Access Framework.
 | [Search team member] | Added Home screen search by perfume name. |
 | [Favorites team member] | Assigned to the Favorites screen and Room persistence. |
 | Lashyn | Moved the dark mode switch to the top app bar, hid zero-volume values on the detail screen, cleaned up obsolete TODO comments, and updated the README with screenshots. |
+
+## Run the app
+
+1. Open the project in Android Studio and wait for Gradle sync.
+2. Select an Android emulator or a connected Android device.
+3. Select the `app` configuration and click **Run**.
