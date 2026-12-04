@@ -55,4 +55,12 @@ class PerfumeViewModel(
             null
         }
     }
+
+    fun onSearchQueryChange(newQuery: String) {
+        _searchQuery.value = newQuery
+    }
+
+    fun onClearSearch() {
+        _searchQuery.value = ""
+    }
 }
