@@ -18,7 +18,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.example.perfumeshop.R
-
+import androidx.compose.ui.tooling.preview.Preview
+import com.example.perfumeshop.ui.theme.PerfumeShopTheme
 @Composable
 fun PerfumeSearchBar(
     query: String,
@@ -51,4 +52,16 @@ fun PerfumeSearchBar(
         keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
         shape = RoundedCornerShape(24.dp)
     )
+}
+
+@Preview(showBackground = true)
+@Composable
+fun PerfumeSearchBarPreview() {
+    PerfumeShopTheme {
+        PerfumeSearchBar(
+            query = "Dior",
+            onQueryChange = {},
+            onClear = {}
+        )
+    }
 }
