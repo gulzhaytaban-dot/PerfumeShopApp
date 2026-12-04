@@ -17,6 +17,9 @@ A shopping app for one category: perfume. Users can browse perfumes, view detail
 - Home screen: 2-column grid of perfume cards (PerfumeCard, HomeScreen) with data from PerfumeViewModel (StateFlow)
 - Cart screen: add to cart, quantity +/-, remove item, total price (CartViewModel with StateFlow)
 - Real perfume data from DummyJSON API (Retrofit + PerfumeRepository)
+- Export cart items to a CSV file using Android's file picker.
+- Switch between light and dark mode from the top app bar. The app remembers the selected theme after restart.
+- Show product volume on the detail screen when the value is greater than 0 ml.
 
 ## Tech
 Kotlin, Jetpack Compose, MVVM, Navigation Compose,  Retrofit, Gson
