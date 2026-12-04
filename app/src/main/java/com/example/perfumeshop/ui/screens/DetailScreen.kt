@@ -27,7 +27,6 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.perfumeshop.ui.state.PerfumeUiState
 import com.example.perfumeshop.viewmodel.PerfumeViewModel
-import androidx.compose.ui.text.style.TextOverflow
 
 @Composable
 fun DetailScreen(
@@ -37,9 +36,10 @@ fun DetailScreen(
     onAddToCart: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // Observe the state so the screen updates if the data changes
     val uiState by viewModel.uiState.collectAsState()
-    val perfume = (uiState as? PerfumeUiState.Success)?.perfumes?.find { it.id == perfumeId }
+    val perfume = (uiState as? PerfumeUiState.Success)
+        ?.perfumes
+        ?.find { it.id == perfumeId }
 
     Column(modifier = modifier.fillMaxSize()) {
         IconButton(onClick = onBack) {
@@ -67,23 +67,41 @@ fun DetailScreen(
                     .fillMaxWidth()
                     .height(300.dp)
             )
+
             Spacer(Modifier.height(16.dp))
+
             Text(
                 text = perfume.name,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
             )
+
             Spacer(Modifier.height(8.dp))
+
             Text(
                 text = perfume.formattedPrice(),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary
             )
+
+            val volumeMl = perfume.volumeMl
+            if (volumeMl > 0) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = "Volume: $volumeMl ml",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+
             Spacer(Modifier.height(8.dp))
-            Text("Volume: ${perfume.volumeMl} ml", style = MaterialTheme.typography.bodyMedium)
-            Spacer(Modifier.height(8.dp))
-            Text("Notes: ${perfume.notes}", style = MaterialTheme.typography.bodyMedium)
+
+            Text(
+                text = "Notes: ${perfume.notes}",
+                style = MaterialTheme.typography.bodyMedium
+            )
+
             Spacer(Modifier.height(24.dp))
+
             Button(
                 onClick = onAddToCart,
                 modifier = Modifier.fillMaxWidth()
