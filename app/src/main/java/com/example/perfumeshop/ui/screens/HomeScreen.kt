@@ -32,6 +32,8 @@ import com.example.perfumeshop.ui.components.PerfumeSearchBar
 import com.example.perfumeshop.ui.state.PerfumeUiState
 import com.example.perfumeshop.ui.theme.PerfumeShopTheme
 import com.example.perfumeshop.viewmodel.PerfumeViewModel
+import androidx.compose.ui.res.stringResource
+import com.example.perfumeshop.R
 
 @Composable
 fun HomeScreen(
@@ -111,6 +113,17 @@ fun EmptyContent(modifier: Modifier = Modifier) {
 }
 
 @Composable
+fun SearchEmptyContent(query: String, modifier: Modifier = Modifier) {
+    Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Text(
+            text = stringResource(R.string.search_no_results, query.trim()),
+            style = MaterialTheme.typography.bodyLarge,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(24.dp)
+        )
+    }
+}
+
 @Composable
 fun HomeContent(
     perfumes: List<Perfume>,
@@ -128,26 +141,30 @@ fun HomeContent(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
         )
 
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                Text(
-                    text = "Perfume Shop",
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold
-                )
-            }
+        if (perfumes.isEmpty()) {
+            SearchEmptyContent(query = query)
+        } else {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(2),
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    Text(
+                        text = "Perfume Shop",
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
 
-            items(perfumes, key = { it.id }) { perfume ->
-                PerfumeCard(
-                    perfume = perfume,
-                    onClick = { onPerfumeClick(perfume.id) }
-                )
+                items(perfumes, key = { it.id }) { perfume ->
+                    PerfumeCard(
+                        perfume = perfume,
+                        onClick = { onPerfumeClick(perfume.id) }
+                    )
+                }
             }
         }
     }
