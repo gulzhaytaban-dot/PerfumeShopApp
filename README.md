@@ -44,3 +44,12 @@ and Android's Storage Access Framework.
 | Light mode | Dark mode |
 | --- | --- |
 | ![Home screen in light mode](docs/screenshots/home-light.png) | ![Home screen in dark mode](docs/screenshots/home-dark.png) |
+
+## Week 14 Contributions
+
+| Team member | Contribution |
+| --- | --- |
+| Ahemeili Nuerjuma | Added cart export to CSV. |
+| [Search team member] | Added Home screen search by perfume name. |
+| [Favorites team member] | Assigned to the Favorites screen and Room persistence. |
+| Lashyn | Moved the dark mode switch to the top app bar, hid zero-volume values on the detail screen, cleaned up obsolete TODO comments, and updated the README with screenshots. |
