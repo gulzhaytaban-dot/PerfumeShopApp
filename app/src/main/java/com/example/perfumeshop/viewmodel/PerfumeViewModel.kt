@@ -3,7 +3,7 @@ package com.example.perfumeshop.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.perfumeshop.data.Perfume
-import com.example.perfumeshop.data.PerfumeRepository // TODO: fix the import if Part 1 put it in another package
+import com.example.perfumeshop.data.PerfumeRepository 
 import com.example.perfumeshop.ui.state.PerfumeUiState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
